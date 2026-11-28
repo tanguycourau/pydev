@@ -1,9 +1,9 @@
 styles:
   red:
+    parent: bodytext
     textColor: red
   base:
     fontName: arial
-    fontSize: 11
     hyphenationLang: fr
     embeddedHyphenation: 1
   borderlesstable:

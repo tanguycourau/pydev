@@ -29,34 +29,45 @@ C'est moins riche que latex ou sphinx mais c'est pas mal et très direct.
 Le présent document  montre un certains nombre de possibilités de l'outil, à commencer par la gestion des références bibliographiques.
 
 
-
 Bibliographie
 -------------
 
-Par exemple, la méthode décrite par Knuth `[1] <ref1_>`_ reste une référence importante.
-
-On peut également citer plusieurs sources [`1 <ref1_>`_, `2 <ref2_>`_].
+Par exemple, la méthode décrite par Knuth `[1] <ref1_>`_ reste une référence importante. On peut également citer
+plusieurs sources [`1 <ref1_>`_, `2 <ref2_>`_].
 
 
 
 Math
 ----
 
-On peut faire des  ``:math:`` inline : :math:`e^{i\pi}+1=0` et également des équations :
+On peut faire des  ``:math:`` inline : :math:`e^{i\pi}+1=0`. La directive ``:math:`` produit des images et ce n'est
+pas très joli, il est préférable d'utiliser l'alphabet grec quand c'est possible : e\ :sup:`iπ` +1=0, avec  |pi| > 1.
+
+
+On peut faire également des équations :
 
 
 .. math::
 
    \sin^2\theta+\cos^2\theta=1 \quad \mathrm{ et } \quad \int_0^1 xdx=1/2
 
+Il est possible de numéroter les équations à l'aide d'un compteur et d'un tableau sans bordure.
 
-.. |pi|  unicode:: U+03C0
+.. class:: borderlesstable
+	   
+   +-------------------------------------------+-------------------+
+   | .. math::                                 |                   |
+   |                                           | \(:counter:`eq`\) |
+   |    E = mc^2                               |                   |
+   +-------------------------------------------+-------------------+
+
+.. |pi|  unicode:: U+03C0 
 .. |Delta| unicode:: U+0394
 .. |Phi|  unicode:: U+03A6
 .. |varphi| unicode:: U+03C6		    
 .. |phi| unicode:: U+03D5
 	  
-La directive ``:math:``  produit des images et ce n'est pas très joli, il est préférable d'utiliser l'alphabet grec quand c'est possible : e\ :sup:`iπ` +1=0, avec  |pi| > 1.
+
 
 
 .. note::
@@ -64,15 +75,13 @@ La directive ``:math:``  produit des images et ce n'est pas très joli, il est p
    Il y a un problème avec (\\pi, \\Delta, \\Phi, \\varphi, \\phi)  : π, Δ, Φ, φ, ϕ   ou (|pi|, |Delta|, |Phi|, |varphi|, |phi|) selon
    l'environnement informatique et le choixde la fonte associée à ``matplotlib`` :
 
-   ``import matplotlib.font_manager as fm; fonts = sorted(set(f.name for f in fm.fontManager.ttflist))``
+   | ``import matplotlib.font_manager as fm``
+   | ``fonts = sorted(set(f.name for f in fm.fontManager.ttflist))``
 
    La fonte **arial** est satisfaisante, la commande ``pdffont exemple.pdf`` permet d'identifier les fontes dans un document pdf.
 
-
-
 Formattage et configuration
 ---------------------------
-
 
 On peut forcer les espaces verticaux entre des lignes à l'aide du caractère ``|``.
 
@@ -103,10 +112,7 @@ et d'avoir créé un fichier style ``mystyle`` qui contient :
    styles:
      red:
       textColor: red
-     base:
-      fontName: georgia
       fontSize: 11
-
 
 et enfin un fichier de config ``~/.rsr2pdf/config`` qui contient :
 
@@ -117,8 +123,12 @@ et enfin un fichier de config ``~/.rsr2pdf/config`` qui contient :
    language="fr"
 
 
-Tout cela permet de traduire le fichier ``exemple.rst`` à l'aide de la commande : ``rst2pdf exemple.rst -s mystyle -v``
+Tout cela permet de traduire le fichier ``exemple.rst`` à l'aide de la commande :
 
+.. code-block:: bash
+
+   # le fichier mystyle contient les éléments personnalisés
+   rst2pdf exemple.rst -s mystyle -v 
 
 .. raw:: pdf
 
@@ -127,7 +137,6 @@ Tout cela permet de traduire le fichier ``exemple.rst`` à l'aide de la commande
 
 Listes
 ------
-
 
 Des listes imbriquées
 
@@ -146,8 +155,6 @@ Une liste *énumérée* **automatiquement**
  #. Un
  #. Deux
  #. Trois
-
-
 
 
 Hyperliens
@@ -187,14 +194,6 @@ Tableaux
 
 Le référence à `Tab. 3 <#tables-3>`_  utilise un compteur  initialisé à 3 en l'occurence.
 
-.. class:: borderlesstable
-	   
-   +-------------------------------------------+-------------------+
-   | .. math::                                 |                   |
-   |                                           | \(:counter:`eq`\) |
-   |    E = mc^2                               |                   |
-   +-------------------------------------------+-------------------+
-
 Codeblock
 ---------
 
@@ -220,7 +219,8 @@ Note et Warning
 
    Un joli saut de page suivi d'un trait
 
-Et encore un lien vers le tableau `3  <#tables-3>`_ pour fin de test, on peut également accéder à la section `8 <Tableaux_>`_.
+Et encore un lien vers le tableau `3  <#tables-3>`_ pour fin de test, on peut également accéder
+à la section `8 <Tableaux_>`_  et aussi à l'équation `1 <#eq-1>`_.
 
 -------------------------
 
