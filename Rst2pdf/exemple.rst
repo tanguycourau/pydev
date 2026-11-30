@@ -20,6 +20,8 @@ Exmple de document rst2pdf
 |
 
 
+
+
 Introduction
 ------------
 
@@ -44,23 +46,42 @@ On peut faire des  ``:math:`` inline : :math:`e^{i\pi}+1=0`. La directive ``:mat
 pas très joli, il est préférable d'utiliser l'alphabet grec quand c'est possible : e\ :sup:`iπ` +1=0, avec  |pi| > 1.
 
 
-On peut faire également des équations :
+On peut écrire également des équations sur plusieurs lignes si besoin :
+
+
 
 
 .. math::
 
    \sin^2\theta+\cos^2\theta=1 \quad \mathrm{ et } \quad \int_0^1 xdx=1/2
 
+   E = mc^2
+
+.. raw:: pdf
+	 
+   PageBreak
+
+   
 Il est possible de numéroter les équations à l'aide d'un compteur et d'un tableau sans bordure.
 
 .. class:: borderlesstable
 	   
-   +-------------------------------------------+-------------------+
-   | .. math::                                 |                   |
-   |                                           | \(:counter:`eq`\) |
-   |    E = mc^2                               |                   |
-   +-------------------------------------------+-------------------+
+   +-------------------------------------------+--------------------+	   
+   | .. math::                                 |  \(:counter:`eq`\) |
+   |                                           |                    |
+   |    E= mc^2                                |                    |
+   |                                           |                    |
+   +-------------------------------------------+--------------------+
+   | .. math::                                 |                    |
+   |                                           |  \(:counter:`eq`\) |
+   |    e^{i\pi}+1=0                           |                    |
+   |                                           |                    |
+   +-------------------------------------------+--------------------+
+   
+   
 
+
+   
 .. |pi|  unicode:: U+03C0 
 .. |Delta| unicode:: U+0394
 .. |Phi|  unicode:: U+03A6
@@ -68,10 +89,8 @@ Il est possible de numéroter les équations à l'aide d'un compteur et d'un tab
 .. |phi| unicode:: U+03D5
 	  
 
-
-
 .. note::
-
+   
    Il y a un problème avec (\\pi, \\Delta, \\Phi, \\varphi, \\phi)  : π, Δ, Φ, φ, ϕ   ou (|pi|, |Delta|, |Phi|, |varphi|, |phi|) selon
    l'environnement informatique et le choixde la fonte associée à ``matplotlib`` :
 
@@ -91,11 +110,12 @@ On peut forcer les espaces verticaux entre des lignes à l'aide du caractère ``
 et insérer des sauts de page avec la directive ::
 
    .. raw:: pdf
-
+	    
       PageBreak
 
 
 .. class:: red
+	   
 
    Ceci est un paragraphe en rouge qui peut
 
@@ -104,7 +124,8 @@ et insérer des sauts de page avec la directive ::
 On peut aussi ecrire des mots :red:`en rouge` sous réserve d'avoir déclaré dans le fichier ``rst`` ::
 
   ..role:: red
-
+  
+  
 et d'avoir créé un fichier style ``mystyle`` qui contient :
 
 .. code-block:: yaml
@@ -175,6 +196,7 @@ lien `Figure 1 <#figures-1>`_. Si on créee une seconde figure, alors le compteu
 et on peut y référeer  à l'aide du lien `Fig. 2 <#figures-2>`_.
 
 .. note::
+   
    Le lien vers un compteur doit préciser la valeur du compteur, il n'est pas mis à jour automatiquement.
 
 Tableaux
