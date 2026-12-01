@@ -19,9 +19,6 @@ Exmple de document rst2pdf
 
 |
 
-
-
-
 Introduction
 ------------
 
@@ -30,14 +27,11 @@ C'est moins riche que latex ou sphinx mais c'est pas mal et très direct.
 
 Le présent document  montre un certains nombre de possibilités de l'outil, à commencer par la gestion des références bibliographiques.
 
-
 Bibliographie
 -------------
 
 Par exemple, la méthode décrite par Knuth `[1] <ref1_>`_ reste une référence importante. On peut également citer
 plusieurs sources [`1 <ref1_>`_, `2 <ref2_>`_].
-
-
 
 Math
 ----
@@ -47,9 +41,6 @@ pas très joli, il est préférable d'utiliser l'alphabet grec quand c'est possi
 
 
 On peut écrire également des équations sur plusieurs lignes si besoin :
-
-
-
 
 .. math::
 
@@ -61,7 +52,6 @@ On peut écrire également des équations sur plusieurs lignes si besoin :
 	 
    PageBreak
 
-   
 Il est possible de numéroter les équations à l'aide d'un compteur et d'un tableau sans bordure.
 
 .. class:: borderlesstable
@@ -77,18 +67,13 @@ Il est possible de numéroter les équations à l'aide d'un compteur et d'un tab
    |    e^{i\pi}+1=0                           |                    |
    |                                           |                    |
    +-------------------------------------------+--------------------+
-   
-   
 
-
-   
 .. |pi|  unicode:: U+03C0 
 .. |Delta| unicode:: U+0394
 .. |Phi|  unicode:: U+03A6
 .. |varphi| unicode:: U+03C6		    
 .. |phi| unicode:: U+03D5
 	  
-
 .. note::
    
    Il y a un problème avec (\\pi, \\Delta, \\Phi, \\varphi, \\phi)  : π, Δ, Φ, φ, ϕ   ou (|pi|, |Delta|, |Phi|, |varphi|, |phi|) selon
@@ -106,16 +91,13 @@ On peut forcer les espaces verticaux entre des lignes à l'aide du caractère ``
 
 |
 
-
 et insérer des sauts de page avec la directive ::
 
    .. raw:: pdf
 	    
       PageBreak
 
-
 .. class:: red
-	   
 
    Ceci est un paragraphe en rouge qui peut
 
@@ -124,7 +106,6 @@ et insérer des sauts de page avec la directive ::
 On peut aussi ecrire des mots :red:`en rouge` sous réserve d'avoir déclaré dans le fichier ``rst`` ::
 
   ..role:: red
-  
   
 et d'avoir créé un fichier style ``mystyle`` qui contient :
 
@@ -143,7 +124,6 @@ et enfin un fichier de config ``~/.rsr2pdf/config`` qui contient :
    # Language to be used for hyphenation support
    language="fr"
 
-
 Tout cela permet de traduire le fichier ``exemple.rst`` à l'aide de la commande :
 
 .. code-block:: bash
@@ -155,11 +135,10 @@ Tout cela permet de traduire le fichier ``exemple.rst`` à l'aide de la commande
 
    PageBreak
 
-
 Listes
 ------
 
-Des listes imbriquées
+Des listes imbriquées mais rendues avec un unique symbole
 
  - Ligne 1
  - Ligne 2
@@ -167,9 +146,8 @@ Des listes imbriquées
 
     + Sous item 1
     + Sous item 2
-
+   
 |
-
 
 Une liste *énumérée* **automatiquement**
 
@@ -181,12 +159,10 @@ Une liste *énumérée* **automatiquement**
 Hyperliens
 ----------
 
-- La page web `github <https://gist.github.com/jwodder/5a9264db8c3c81dad4c01e082515a9f1#intra-document-links>`_ explicite la gestion des liens en détail.
-
-- Les titres de section du document sont accessibles directement : `Hyperliens`_, il n'est donc pas necessaire de créer une référence interne telle que  ::
+ - La page web `github <https://gist.github.com/jwodder/5a9264db8c3c81dad4c01e082515a9f1#intra-document-links>`_ explicite la  gestion  des liens en détail.
+ - Les titres de section du document sont accessibles directement : `Hyperliens`_, il n'est donc pas necessaire de créer une référence interne telle que  ::
 
     .. _hyperliensec:
-
 
 Compteurs
 ---------
@@ -244,6 +220,19 @@ Note et Warning
 Et encore un lien vers le tableau `3  <#tables-3>`_ pour fin de test, on peut également accéder
 à la section `8 <Tableaux_>`_  et aussi à l'équation `1 <#eq-1>`_.
 
+Emacs
+-----
+
+Le mode ``rst`` de emacs offre des possibilités d'édition
+
+ -  ``C-=`` permet de souligner un titre ou changer le style de décoration
+ -  ``Tab`` permet de se dépalcer de façon intelligente
+ -  ``M-x rst`` liste les commandes du mode ``rst``
+ -  ``M-x table`` permet de gérer les options de tableaux de emacs
+   
+    - ``M-x table-insert`` crée un tableau, le menu table apprait après alors dans ``Tools``
+    - ``M-x table-capture`` transforme un tableau saisi à la main en tableau ``rst``
+
 -------------------------
 
 Références
@@ -257,5 +246,14 @@ Références
 
 [2] Lamport, L. LaTeX: A Document Preparation System. Addison-Wesley, 1994.
 
+------------------------
+
+Annexe : le code associé
+------------------------
+
+.. include:: exemple.rst
+   :literal: 
+      	     
 .. rst2pdf exemple.rst -s mystyle  -v
+
 
