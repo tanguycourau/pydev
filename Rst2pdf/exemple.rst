@@ -26,6 +26,7 @@ L'utilitaire ``rst2pdf`` permet de taduire documents au format ``rst`` vers le f
 C'est moins riche que latex ou sphinx mais c'est pas mal et très direct.
 
 Le présent document  montre un certains nombre de possibilités de l'outil, à commencer par la gestion des références bibliographiques.
+Il se base sur la version 0.103.1 de ``rst2pdf`` et s'exécute à l'aide de ``rst2pdf exemple.rst -s mystyle  -v``.
 
 Bibliographie
 -------------
@@ -190,20 +191,25 @@ Tableaux
    | Salona 37 | 11.29  | 2.28   |
    +-----------+--------+--------+
 
-Le référence à `Tab. 3 <#tables-3>`_  utilise un compteur  initialisé à 3 en l'occurence.
+Le référence à `Tab. 3 <#tables-3>`_  utilise un compteur  initialisé à 3 en l'occurence. 
 
 Codeblock
 ---------
 
+
+L'usage du python et de tabulate permet de générer des tableaux of format ``rst`` !
+
+
+
 .. code-block:: python
    :linenos:
 
-   gv = 35.0      # Grand-voile (m²)
-   foc = 28.0     # Foc (m²)
-
-   surface_totale = gv + foc
-
-   print(f"Surface totale : {surface_totale:.1f} m²")
+   from tabulate import tabulate
+   import numpy as np
+   table = [["Sun",696000,1989100000],["Earth",6371,5973.6],
+            ["Moon",1737,73.5],["Mars",3390,641.85]]
+   head = ["Planet","R (km)", "mass (x 10^29 kg)"]
+   print(tabultate(table, headers=head, tablefmt='grid'))
 
 
 Note et Warning
@@ -245,15 +251,5 @@ Références
 .. _ref2:
 
 [2] Lamport, L. LaTeX: A Document Preparation System. Addison-Wesley, 1994.
-
-------------------------
-
-Annexe : le code associé
-------------------------
-
-.. include:: exemple.rst
-   :literal: 
-      	     
-.. rst2pdf exemple.rst -s mystyle  -v
 
 
